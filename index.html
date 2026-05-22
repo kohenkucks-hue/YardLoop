@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ExteriorPro" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>ExteriorPro OS</title>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-left">
+      <div class="logo">EP</div>
+      <div>
+        <h1>ExteriorPro OS</h1>
+        <p>Professional lawn + exterior maintenance system</p>
+      </div>
+    </div>
+    <span class="status">LIVE APP</span>
+  </div>
+  <nav id="tabs">
+    <button class="tab active" data-screen="quote">Quote</button>
+    <button class="tab" data-screen="customer">Customer</button>
+    <button class="tab" data-screen="plans">Plans</button>
+    <button class="tab" data-screen="sales">Sales</button>
+    <button class="tab" data-screen="ops">Ops</button>
+    <button class="tab" data-screen="pricing">Pricing</button>
+    <button class="tab" data-screen="saved">Saved</button>
+    <button class="tab" data-screen="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+<section class="screen active" id="quote">
+  <div class="grid">
+    <div class="card wide">
+      <h2>Complete Quote Builder</h2>
+      <div class="section-title">Customer + Property</div>
+      <div class="row">
+        <div><label>Customer Name</label><input id="custName" placeholder="Customer name"></div>
+        <div><label>Phone</label><input id="phone" placeholder="Phone number"></div>
+      </div>
+      <label>Address</label><input id="address" placeholder="Street, city, zip">
+      <div class="row">
+        <div><label>House Size</label><input type="number" id="sqft" value="2500"></div>
+        <div><label>Stories</label><select id="stories"><option value="1">1 story</option><option value="1.08">1.5 story</option><option value="1.16" selected>2 story</option><option value="1.28">3 story / difficult</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Yard Size / Turf Sq Ft</label><input type="number" id="yard" value="8000"></div>
+        <div><label>Lot Difficulty</label><select id="yardDifficulty"><option value="0.95">Easy / flat</option><option value="1" selected>Normal</option><option value="1.18">Sloped / obstacles</option><option value="1.35">Hard access</option></select></div>
+      </div>
+
+      <div class="section-title">Lawn Services</div>
+      <div class="checks">
+        <label><input type="checkbox" id="mow" checked> Mowing</label>
+        <label><input type="checkbox" id="trim" checked> Trimming</label>
+        <label><input type="checkbox" id="edge"> Edging</label>
+        <label><input type="checkbox" id="blow" checked> Blow clippings</label>
+        <label><input type="checkbox" id="fert"> Fertilizer</label>
+        <label><input type="checkbox" id="weed"> Weed control</label>
+        <label><input type="checkbox" id="aeration"> Aeration</label>
+        <label><input type="checkbox" id="overseed"> Overseeding</label>
+        <label><input type="checkbox" id="springCleanup"> Spring cleanup</label>
+        <label><input type="checkbox" id="fallCleanup"> Fall cleanup</label>
+        <label><input type="checkbox" id="mulch"> Mulch install</label>
+        <label><input type="checkbox" id="shrub"> Shrub trimming</label>
+      </div>
+      <div class="row">
+        <div><label>Mowing Frequency</label><select id="frequency"><option value="4.33">Weekly</option><option value="2.17">Bi-weekly</option><option value="1">Monthly</option><option value="0">One-time only</option></select></div>
+        <div><label>Season Months</label><input type="number" id="seasonMonths" value="7"></div>
+      </div>
+
+      <div class="section-title">Exterior Services</div>
+      <div class="row">
+        <div><label>Windows</label><input type="number" id="windows" value="22"></div>
+        <div><label>Gutters Linear Feet</label><input type="number" id="gutters" value="180"></div>
+      </div>
+      <div class="row">
+        <div><label>Concrete / Washing Sq Ft</label><input type="number" id="concrete" value="650"></div>
+        <div><label>Deck Sq Ft</label><input type="number" id="deck" value="220"></div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="houseWash"> House soft wash</label>
+        <label><input type="checkbox" id="roof"> Roof soft wash</label>
+        <label><input type="checkbox" id="sprinkler"> Sprinkler blowout</label>
+        <label><input type="checkbox" id="deckSeal"> Deck sealing</label>
+        <label><input type="checkbox" id="dryerVent"> Dryer vent cleaning</label>
+        <label><input type="checkbox" id="trashBins"> Trash bin cleaning</label>
+        <label><input type="checkbox" id="snow"> Snow removal</label>
+        <label><input type="checkbox" id="priority"> Priority scheduling</label>
+      </div>
+      <div class="row">
+        <div><label>Overall Difficulty</label><select id="difficulty"><option value="0.95">Easy</option><option value="1" selected>Normal</option><option value="1.18">Hard</option><option value="1.35">Very difficult</option></select></div>
+        <div><label>Neighborhood Pricing</label><select id="zone"><option value="0.95">Competitive</option><option value="1" selected>Standard</option><option value="1.12">Premium</option><option value="1.22">Luxury</option></select></div>
+      </div>
+      <button class="primary" id="calcBtn">Calculate Quote</button>
+    </div>
+
+    <div class="card result-card">
+      <h2>Quote Result</h2>
+      <div id="quoteResult" class="muted">Tap calculate to build pricing, margin, and package options.</div>
+    </div>
+
+    <div class="card result-card">
+      <h2>Subscription Math</h2>
+      <div id="subResult" class="muted">Recurring monthly value will show here.</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="customer">
+  <div class="grid">
+    <div class="card half">
+      <h2>Lead Grade</h2>
+      <label>Home Condition</label><select id="condition"><option value="20">Needs visible work</option><option value="10">Average</option><option value="5">Clean</option></select>
+      <label>Neighborhood Fit</label><select id="fit"><option value="25">Excellent</option><option value="15">Good</option><option value="5">Weak</option></select>
+      <label>Recurring Potential</label><select id="recurring"><option value="30">High</option><option value="18">Medium</option><option value="5">Low</option></select>
+      <label>Ease of Service</label><select id="ease"><option value="20">Easy route/service</option><option value="10">Normal</option><option value="0">Difficult</option></select>
+      <button class="primary" id="gradeBtn">Grade Lead</button>
+      <div id="leadGrade"></div>
+    </div>
+    <div class="card half">
+      <h2>Customer Notes</h2>
+      <label>Email</label><input id="email" placeholder="Email">
+      <label>Lead Source</label><select id="leadSource"><option>Door knock</option><option>Referral</option><option>Facebook</option><option>Google</option><option>Yard sign</option><option>Repeat customer</option></select>
+      <label>Notes</label><textarea id="notes" placeholder="Gate code, dogs, preferred days, objections, spouse decision-maker..."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="plans">
+  <div class="card">
+    <h2>Maintenance Plans</h2>
+    <table>
+      <tr><th>Plan</th><th>Included</th><th>Sales Goal</th></tr>
+      <tr><td><b>Bronze Lawn</b></td><td>Mowing, trimming, blowing, seasonal reminders</td><td>Entry recurring revenue</td></tr>
+      <tr><td><b>Silver Exterior</b></td><td>Lawn + gutters + windows + seasonal cleanup</td><td>Best average customer</td></tr>
+      <tr><td><b>Gold Home Shield</b></td><td>Lawn + gutters + windows + house wash + sprinkler blowout</td><td>High retention</td></tr>
+      <tr><td><b>Elite Route</b></td><td>Everything + priority + deck/concrete seasonal work</td><td>Premium customers</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="screen" id="sales">
+  <div class="grid">
+    <div class="card half"><h2>Door Script</h2><div class="quote-box">“Hey, I’m with ExteriorPro. We’re building a regular route in this neighborhood for lawn care and exterior home maintenance — mowing, gutters, windows, washing, sprinkler blowouts, and seasonal cleanup. I’m giving route pricing today because we’re already working nearby. It only takes about 60 seconds to see what your home would run.”</div></div>
+    <div class="card half"><h2>Objections</h2><table><tr><th>Objection</th><th>Answer</th></tr><tr><td>Too expensive</td><td>“I get that. The reason we price it this way is we’re insured, reliable, and we guarantee the result. I can also show you a monthly plan.”</td></tr><tr><td>Need to ask spouse</td><td>“Absolutely. I can text the quote so you both can review it.”</td></tr><tr><td>Not now</td><td>“No problem. Want me to put you on the seasonal reminder list?”</td></tr></table></div>
+  </div>
+</section>
+
+<section class="screen" id="ops">
+  <div class="grid">
+    <div class="card"><h2>Operations Dashboard</h2><div class="kpis"><div class="kpi"><span>Target Margin</span><b>55%+</b></div><div class="kpi"><span>Minimum Margin</span><b>40%</b></div><div class="kpi"><span>Route Goal</span><b>8/day</b></div><div class="kpi"><span>Sub Goal</span><b>40%</b></div></div></div>
+    <div class="card half"><h2>Job Checklist</h2><div class="checks one"><label><input type="checkbox"> Before photos</label><label><input type="checkbox"> Gate/pets/water confirmed</label><label><input type="checkbox"> Crew/equipment assigned</label><label><input type="checkbox"> Customer ETA sent</label><label><input type="checkbox"> After photos</label><label><input type="checkbox"> Payment collected</label><label><input type="checkbox"> Review requested</label></div></div>
+    <div class="card half"><h2>Crew Notes</h2><textarea placeholder="Job notes..."></textarea><label>Status</label><select><option>Lead</option><option>Quoted</option><option>Scheduled</option><option>In Progress</option><option>Completed</option><option>Needs Follow-up</option></select></div>
+  </div>
+</section>
+
+<section class="screen" id="pricing">
+  <div class="card"><h2>Pricing Guardrails</h2><table><tr><th>Service</th><th>Starting Point</th><th>Margin Goal</th></tr><tr><td>Mowing</td><td>$45 minimum, adjust by yard size</td><td>45–55%+</td></tr><tr><td>Fertilizer / weed</td><td>$55–$125/application</td><td>50%+</td></tr><tr><td>Aeration</td><td>$120–$275</td><td>50%+</td></tr><tr><td>Cleanup</td><td>$150–$600+</td><td>50%+</td></tr><tr><td>House wash</td><td>$0.16–$0.28/sq ft</td><td>50%+</td></tr><tr><td>Concrete</td><td>$0.18–$0.35/sq ft</td><td>50%+</td></tr><tr><td>Windows</td><td>$8–$14/window</td><td>55%+</td></tr><tr><td>Gutters</td><td>$1.00–$1.60/ft</td><td>50%+</td></tr><tr><td>Sprinkler blowout</td><td>$75–$150</td><td>45%+</td></tr></table></div>
+</section>
+
+<section class="screen" id="saved">
+  <div class="grid">
+    <div class="card half"><h2>Saved Customers</h2><button class="primary" id="saveBtn">Save Current Customer</button><button class="secondary" id="exportBtn">Export Backup</button><button class="danger" id="clearBtn">Clear Saved</button></div>
+    <div class="card half"><h2>Customer List</h2><div id="savedList" class="muted">No saved customers yet.</div></div>
+  </div>
+</section>
+
+<section class="screen" id="settings">
+  <div class="card"><h2>Install On Phone</h2><p>On iPhone: open this site in Safari, tap Share, then tap <b>Add to Home Screen</b>. It will launch like an app.</p><p class="muted">Saved customers are stored on this device until a real database is connected.</p></div>
+</section>
+</main>
+
+<div class="bottom-bar">
+  <button class="secondary" id="copyBtn">Copy Quote</button>
+  <button class="primary" id="recalcBtn">Recalculate</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
